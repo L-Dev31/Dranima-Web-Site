@@ -1,5 +1,5 @@
 const LOADER_THRESHOLD = 200;
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function escapeHtml(str) {
     return String(str)
@@ -14,16 +14,16 @@ function sanitizeHtml(html) {
     const template = document.createElement('template');
     template.innerHTML = String(html);
 
-    // Two static-NodeList passes. A live TreeWalker would break here: removing
-    // its current node detaches the walker and skips the disallowed node's
-    // following siblings, leaving them unsanitized.
-    template.content.querySelectorAll('script, style, iframe, object, embed, link')
-        .forEach(node => node.remove());
+    // Static NodeLists: removing nodes while walking a live TreeWalker would skip their siblings.
+    template.content
+        .querySelectorAll('script, style, iframe, object, embed, link, base, meta, form')
+        .forEach((node) => node.remove());
 
-    template.content.querySelectorAll('*').forEach(node => {
+    template.content.querySelectorAll('*').forEach((node) => {
         for (const attr of Array.from(node.attributes)) {
             const name = attr.name.toLowerCase();
-            const value = (attr.value || '').trim().toLowerCase();
+            // Browsers ignore whitespace and control characters inside a URL scheme.
+            const value = attr.value.replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
             if (name.startsWith('on') || value.startsWith('javascript:') || value.startsWith('vbscript:')) {
                 node.removeAttribute(attr.name);
             }
@@ -37,6 +37,19 @@ function getCurrentPage() {
     return location.pathname.split('/').pop() || 'index.html';
 }
 
+async function fetchJson(url, container) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+        return await response.json();
+    } catch (err) {
+        if (container)
+            container.innerHTML =
+                '<p class="no-results" role="alert">Could not load this content. Please try again later.</p>';
+        throw err;
+    }
+}
+
 async function loadFragment(src, container) {
     if (typeof container === 'string') container = document.getElementById(container);
     if (!container) return;
@@ -44,8 +57,7 @@ async function loadFragment(src, container) {
     try {
         const response = await fetch(src);
         if (!response.ok) return;
-        const html = await response.text();
-        container.innerHTML = sanitizeHtml(html);
+        container.innerHTML = sanitizeHtml(await response.text());
     } catch (err) {
         console.warn('Failed to load fragment', src, err);
     }
@@ -55,86 +67,81 @@ async function loadNavbar() {
     const container = document.getElementById('navbar-container');
     if (!container) return;
 
-    await loadFragment('assets/navbar.html', container);
+    await loadFragment('partials/navbar.html', container);
 
-    const page = getCurrentPage();
-    const isHomepage = page === 'index.html' || page === '';
-
-    document.querySelectorAll('.navbar-links a').forEach(link => {
-        const href = link.getAttribute('href');
-        if (isHomepage && href && href.startsWith('index.html#')) {
-            link.setAttribute('href', `#${href.split('#')[1]}`);
-        }
-    });
+    if (getCurrentPage() === 'index.html') {
+        document.querySelectorAll('.navbar-links a, .navbar-menu-mobile a').forEach((link) => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('index.html#')) link.setAttribute('href', `#${href.split('#')[1]}`);
+        });
+    }
 
     initNavbar();
 }
 
 function initNavbar() {
     const page = getCurrentPage();
-    document.querySelectorAll('.navbar-links a').forEach(link => {
-        const href = link.getAttribute('href');
-        const isActive =
-            (page === 'index.html' && href === '#main') ||
-            (page === 'credits.html' && href === 'credits.html') ||
-            (page === 'project.html' && href === 'project.html') ||
-            (page === 'wiki.html' && href === 'wiki.html');
-
-        link.classList.toggle('active', isActive);
+    const current =
+        {
+            'index.html': 'main',
+            'wiki-page.html': 'wiki',
+            'artist-page.html': 'credits',
+        }[page] || page.replace('.html', '');
+    document.querySelectorAll('[data-link]').forEach((link) => {
+        const isCurrent = link.dataset.link === current;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'page');
     });
 
     const navbar = document.querySelector('.navbar');
     const toggle = document.querySelector('.navbar-toggle');
     const menuSection = document.querySelector('.navbar-menu-mobile');
 
-    if (menuSection) document.body.appendChild(menuSection);
-    if (toggle) document.body.appendChild(toggle);
+    if (!navbar || !toggle || !menuSection) return;
 
-    const closeMenu = () => {
-        if (!menuSection) return;
-        menuSection.classList.remove('open');
-        menuSection.setAttribute('aria-hidden', 'true');
-        if (toggle) {
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'Open menu');
-        }
+    // Outside of the navbar so they can stay fixed, but still first in the tab order
+    document.getElementById('navbar-container').before(toggle, menuSection);
+
+    const setMenu = (open) => {
+        menuSection.classList.toggle('open', open);
+        menuSection.setAttribute('aria-hidden', String(!open));
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        toggle.querySelector('use').setAttribute('href', `images/icons/sprite.svg#${open ? 'xmark' : 'bars'}`);
+        // The menu covers the page: keep the keyboard inside of it
+        document
+            .querySelectorAll('.skip-link, #navbar-container, main, #footer-container, #back-to-top')
+            .forEach((el) => {
+                el.inert = open;
+            });
     };
 
-    const openMenu = () => {
-        if (!menuSection) return;
-        menuSection.classList.add('open');
-        menuSection.setAttribute('aria-hidden', 'false');
-        if (toggle) {
-            toggle.setAttribute('aria-expanded', 'true');
-            toggle.setAttribute('aria-label', 'Close menu');
-        }
-    };
+    toggle.addEventListener('click', () => {
+        const open = !menuSection.classList.contains('open');
+        setMenu(open);
+        if (open) menuSection.querySelector('a').focus();
+    });
 
-    if (navbar && toggle && menuSection) {
-        toggle.addEventListener('click', () => {
-            if (menuSection.classList.contains('open')) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        });
+    menuSection.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+    });
 
-        menuSection.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
-    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !menuSection.classList.contains('open')) return;
+        setMenu(false);
+        toggle.focus();
+    });
+
+    // The toggle disappears on wide screens
+    window.matchMedia('(min-width: 961px)').addEventListener('change', () => setMenu(false));
 }
 
-async function loadLoader() {
-    const container = document.getElementById('loader-container');
-    if (!container) return;
-    await loadFragment('assets/loader.html', container);
+function loadLoader() {
+    return loadFragment('partials/loader.html', 'loader-container');
 }
 
-async function loadFooter() {
-    const container = document.getElementById('footer-container');
-    if (!container) return;
-    await loadFragment('assets/footer.html', container);
+function loadFooter() {
+    return loadFragment('partials/footer.html', 'footer-container');
 }
 
 function initLoader() {
@@ -142,35 +149,56 @@ function initLoader() {
     if (!loader) return;
 
     const dismiss = () => {
-        const el = document.getElementById('loader');
-        if (!el) return;
-
-        if (!el.classList.contains('loader-visible')) {
-            el.remove();
-            return;
+        if (loader.classList.contains('loader-visible')) {
+            loader.classList.add('loader-exit');
+            setTimeout(() => loader.remove(), 900);
+        } else {
+            loader.remove();
         }
-
-        el.classList.add('loader-exit');
-        setTimeout(() => el.remove(), 1800);
-    };
-
-    const showLoader = () => {
-        const el = document.getElementById('loader');
-        if (!el) return;
-        el.classList.add('loader-visible');
     };
 
     if (document.readyState === 'complete') {
         dismiss();
-    } else {
-        window.addEventListener('load', dismiss, { once: true });
-        setTimeout(() => {
-            const el = document.getElementById('loader');
-            if (el && document.readyState !== 'complete') {
-                showLoader();
-            }
-        }, LOADER_THRESHOLD);
+        return;
     }
+
+    window.addEventListener('load', dismiss, { once: true });
+    setTimeout(() => {
+        if (document.readyState !== 'complete') loader.classList.add('loader-visible');
+    }, LOADER_THRESHOLD);
+}
+
+function createCard({ name, alias, image, link, labels }) {
+    const card = document.createElement(link ? 'a' : 'div');
+    card.className = 'credit-card';
+    if (link) card.href = link;
+
+    const img = document.createElement('img');
+    img.className = 'credit-pfp card';
+    img.src = image || 'images/placeholder.webp';
+    img.alt = name;
+    card.appendChild(img);
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'credit-name';
+    nameSpan.innerHTML = alias ? `${escapeHtml(name)}<br>(${escapeHtml(alias)})` : escapeHtml(name);
+    card.appendChild(nameSpan);
+
+    (labels || []).forEach((label) => {
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'credit-role';
+        labelSpan.textContent = label;
+        card.appendChild(labelSpan);
+    });
+
+    return card;
+}
+
+function createCardRow(cards) {
+    const row = document.createElement('div');
+    row.className = 'credits-row';
+    row.append(...cards);
+    return row;
 }
 
 function formatDate(iso) {
@@ -180,45 +208,31 @@ function formatDate(iso) {
 }
 
 function lockBodyScroll() {
-    if (document.body.classList.contains('body--modal-open')) return;
     document.body.classList.add('body--modal-open');
 }
 
 function unlockBodyScroll() {
-    if (!document.body.classList.contains('body--modal-open')) return;
     document.body.classList.remove('body--modal-open');
 }
 
-//Back to top button
-function initBackToTop() {
-    const id = 'back-to-top';
-    let btn = document.getElementById(id);
-    if (!btn) {
-        btn = document.createElement('img');
-        btn.id = id;
-        btn.src = 'images/UP.png';
-        btn.alt = 'Back to top';
-        btn.setAttribute('role', 'button');
-        btn.setAttribute('tabindex', '0');
-        document.body.appendChild(btn);
-    }
-
-    const showThreshold = 120;
-
-    const updateVisibility = () => {
-        btn.classList.toggle('show', window.scrollY > showThreshold);
-    };
-
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    btn.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            btn.click();
-        }
+function initPatterns() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('off-screen', !entry.isIntersecting));
     });
-    updateVisibility();
+    document.querySelectorAll('.bg-pattern').forEach((el) => observer.observe(el));
 }
 
-window.lockBodyScroll = lockBodyScroll;
-window.unlockBodyScroll = unlockBodyScroll;
+function initBackToTop() {
+    const btn = document.createElement('button');
+    btn.id = 'back-to-top';
+    btn.type = 'button';
+    btn.innerHTML = '<img src="images/icons/back-to-top.svg" alt="Back to top">';
+    document.body.appendChild(btn);
+
+    const updateVisibility = () => btn.classList.toggle('show', window.scrollY > 120);
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    // The smooth scroll comes from the CSS scroll-behavior, which respects reduced motion
+    btn.addEventListener('click', () => window.scrollTo({ top: 0 }));
+    updateVisibility();
+}

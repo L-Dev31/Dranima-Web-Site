@@ -285,130 +285,167 @@
   ],
   "team": [
     {
-      "alias": null,
+      "alias": "Hellworth",
+      "artist": true,
       "id": "alexcbourbon",
-      "image": "images/image_users/credit_alex.png",
-      "link": null,
-      "name": "Alex C. Bourbon"
+      "image": "images/credits/alex.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+      "name": "Alex C. Bourbon",
+      "sections": [
+        {
+          "content": "<div class=\"dradeck\">SELECT hex, dranima, type, designed by FROM dradeck WHERE designed by = @alexcbourbon</div>",
+          "title": "Dradeck"
+        }
+      ]
     },
     {
-      "alias": null,
       "id": "veldanveylan",
-      "image": "images/image_users/credit_veylan.png",
-      "link": null,
+      "image": "images/credits/veylan.webp",
       "name": "Veldan Veylan"
     },
     {
-      "alias": null,
       "id": "jollenbell",
-      "image": "images/image_users/credit_jollenbell.png",
-      "link": null,
+      "image": "images/credits/jollenbell.webp",
       "name": "Jollenbell"
     },
     {
-      "alias": null,
       "id": "andr",
-      "image": "images/image_users/credit_andr.png",
+      "image": "images/credits/andr.webp",
       "link": "https://andrewharn.carrd.co/",
       "name": "ANDR"
     },
     {
-      "alias": null,
       "id": "leo",
-      "image": "images/image_users/credit_leo.png",
-      "link": "https://l-dev31.github.io/",
+      "image": "images/credits/leo.webp",
+      "link": "https://leotosku.com/",
       "name": "Léo Tosku (L-Dev)"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "bastionphoenix",
-      "image": "images/image_users/credit_bastion.png",
+      "image": "images/credits/bastion.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://x.com/BastionPhoenix",
       "name": "BastionPhoenix"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "carnekvt",
-      "image": "images/image_users/credit_carnek.png",
+      "image": "images/credits/carnek.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://x.com/CarnekVT",
-      "name": "CarnekVT"
+      "name": "CarnekVT",
+      "sections": [
+        {
+          "content": "<div class=\"dradeck\">SELECT hex, dranima, type, designed by FROM dradeck WHERE designed by = @carnekvt</div>",
+          "title": "Dradeck"
+        }
+      ]
     },
     {
-      "alias": null,
       "id": "galleom",
-      "image": "images/image_users/credit_galleom.png",
+      "image": "images/credits/galleom.webp",
       "link": "https://www.fiverr.com/galleom",
       "name": "Galleom"
     },
     {
       "alias": "Solargress",
       "id": "charliemckenzie",
-      "image": "images/image_users/credit_solargress.png",
+      "image": "images/credits/solargress.webp",
       "link": "https://www.charliemckenziemusic.com/",
       "name": "Charlie McKenzie"
     },
     {
       "alias": "TheSmillingNoob",
       "id": "ethanbillet",
-      "image": "images/image_users/credit_ethan.png",
+      "image": "images/credits/ethan.webp",
       "link": "https://www.youtube.com/@TheSmilingNoob",
       "name": "Ethan Billet"
     },
     {
       "alias": "LxnnaBxss",
       "id": "lxnnabxss",
-      "image": "images/image_users/credit_lxna.png",
+      "image": "images/credits/lxna.webp",
       "link": "https://www.instagram.com/lxnaabxss",
       "name": "Jake Thurston"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "pedro",
-      "image": "images/image_users/credit_pedro.png",
+      "image": "images/credits/pedro.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://www.instagram.com/pedrofakemons/",
       "name": "Pedro"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "tirochocco",
-      "image": "images/image_users/credit_tirochocco.png",
+      "image": "images/credits/tirochocco.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://tirochocco.carrd.co/",
       "name": "Tirochocco"
     },
     {
-      "alias": null,
+      "artist": true,
+      "artworks": [
+        {
+          "image": "images/brand/social-preview.jpg",
+          "title": "Website background"
+        }
+      ],
       "id": "karel",
-      "image": "images/image_users/credit_karel.png",
+      "image": "images/credits/karel.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://allmylinks.com/karelbsl",
       "name": "Karel Barreau"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "faebae",
-      "image": "images/image_users/credit_faebae.png",
+      "image": "images/credits/faebae.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://www.instagram.com/faekmon/",
       "name": "Faebae"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "formiga",
-      "image": "images/image_users/credit_formiga.png",
+      "image": "images/credits/formiga.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://www.instagram.com/formigamonz/",
       "name": "Formigaartz"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "mazenta",
-      "image": "images/image_users/credit_mazenta.png",
+      "image": "images/credits/mazenta.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://www.instagram.com/mazenta_inku/",
       "name": "Mazenta"
     },
     {
-      "alias": null,
+      "artist": true,
       "id": "yorudwn",
-      "image": "images/image_users/credit_yorudwn.png",
+      "image": "images/credits/yorudwn.webp",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
       "link": "https://www.instagram.com/yorudwn/",
       "name": "Yorudwn"
+    },
+    {
+      "alias": "Giovanni Flores",
+      "artist": true,
+      "id": "moomoomilk",
+      "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+      "links": [
+        "https://www.instagram.com/moo_moo_milk/"
+      ],
+      "name": "Moo_Moo_Milk",
+      "sections": [
+        {
+          "content": "<div class=\"dradeck\">SELECT hex, dranima, type, designed by FROM dradeck WHERE designed by = @moomoomilk</div>",
+          "title": "Dradeck"
+        }
+      ]
     }
   ]
 }

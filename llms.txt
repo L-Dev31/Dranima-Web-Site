@@ -1,7 +1,7 @@
 # Dranima
 
 > Dranima is an upcoming indie monster-tamer RPG inspired by classic late-1990s
-> and early-2000s JRPGs. Players explore the original world of Conwind, collect
+> and early-2000s JRPGs. Players explore the original world of Gonwind, collect
 > and bond with ("drame") 200 unique creatures called Dranimae, and build teams
 > of up to 8 for strategic turn-based battles. Developed by Dranima Studio in
 > Godot. Currently in prototype phase; release date TBA; planned for PC via Steam.
@@ -21,7 +21,11 @@
 - [Home](https://dranima.com/): overview, development news, updates, and FAQ
 - [Project](https://dranima.com/project.html): gameplay systems, development progress, roadmap
 - [Wiki](https://dranima.com/wiki.html): lore, characters, creatures, and worldbuilding
+- [Dradeck](https://dranima.com/wiki-page.html?id=dradeck): creature index with types and details
+- Wiki entries: `https://dranima.com/wiki-page.html?id=<id>` (creatures, types, moves, field effects, gameplay, lore)
 - [Credits](https://dranima.com/credits.html): team and guest contributors
+- Artist pages: `https://dranima.com/artist-page.html?id=<id>` (roles, links, artworks, creatures designed), listed on Credits
+- [Sitemap](https://dranima.com/sitemap.xml): every indexable page
 
 ## Community
 

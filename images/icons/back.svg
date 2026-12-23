@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 12" width="26" height="24" shape-rendering="crispEdges">
+  <!-- Pixel arrow, same drawing as the back to top hand (UP.png) in the colors of the hand: shadow, outline, white, shade -->
+  <path fill-opacity=".3" d="M0 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM7 8h5v1h-5zM3 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM5 11h1v1h-1z"/>
+  <path fill="#4c4c4c" d="M5 0h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h6v1h-6zM1 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h6v1h-6zM3 8h1v1h-1zM6 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1z"/>
+  <path fill="#f7f7f7" d="M5 1h1v1h-1zM4 2h2v1h-2zM3 3h3v1h-3zM2 4h10v1h-10zM1 5h11v1h-11zM3 6h3v1h-3zM4 7h2v1h-2zM5 8h1v1h-1z"/>
+  <path fill="#bfbfbf" d="M2 6h1v1h-1zM6 6h6v1h-6zM3 7h1v1h-1zM4 8h1v1h-1zM5 9h1v1h-1z"/>
+</svg>

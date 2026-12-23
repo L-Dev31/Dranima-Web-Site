@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 623.71 623.71">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf2100"/>
+      <stop offset="1" stop-color="#be3814"/>
+    </linearGradient>
+    <pattern id="diamonds" width="77" height="77" patternUnits="userSpaceOnUse">
+      <path d="M38.5 0 77 38.5 38.5 77 0 38.5Z" fill="#fff" fill-opacity=".035"/>
+    </pattern>
+    <clipPath id="star">
+      <polygon points="311.85 4.81 377.51 66.81 465.37 45.94 491.23 132.47 577.75 158.33 556.89 246.19 618.89 311.85 556.89 377.51 577.75 465.37 491.23 491.23 465.37 577.75 377.51 556.89 311.85 618.89 246.19 556.89 158.33 577.75 132.46 491.23 45.94 465.37 66.81 377.51 4.81 311.85 66.81 246.19 45.94 158.33 132.46 132.47 158.33 45.94 246.19 66.81 311.85 4.81"/>
+    </clipPath>
+  </defs>
+  <style>
+    /* The clipped group turns, and its fill turns back as much: only the outline seems to move */
+    .turn, .still { transform-origin: 311.855px 311.855px; animation: turn 30s linear infinite }
+    .still { animation-direction: reverse }
+    @keyframes turn { to { transform: rotate(360deg) } }
+    @media (prefers-reduced-motion: reduce) { .turn, .still { animation: none } }
+  </style>
+  <g class="turn">
+    <g clip-path="url(#star)">
+      <g class="still">
+        <rect width="623.71" height="623.71" fill="url(#red)"/>
+        <rect width="623.71" height="623.71" fill="url(#diamonds)"/>
+      </g>
+    </g>
+    <polygon points="311.85 4.81 377.51 66.81 465.37 45.94 491.23 132.47 577.75 158.33 556.89 246.19 618.89 311.85 556.89 377.51 577.75 465.37 491.23 491.23 465.37 577.75 377.51 556.89 311.85 618.89 246.19 556.89 158.33 577.75 132.46 491.23 45.94 465.37 66.81 377.51 4.81 311.85 66.81 246.19 45.94 158.33 132.46 132.47 158.33 45.94 246.19 66.81 311.85 4.81" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="7"/>
+  </g>
+</svg>

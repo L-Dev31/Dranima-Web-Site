@@ -1,16 +1,13 @@
 (() => {
     let lastFocused = null;
 
-    function renderNewsPopupContent(item) {
-        const contentEl = document.querySelector('.news-popup-content');
-        if (!contentEl) return;
-        contentEl.innerHTML = sanitizeHtml(item.content || '');
+    function iconOf(item) {
+        return item.category === 'update' ? 'images/icons/update.svg' : 'images/icons/announcement.svg';
     }
 
     function trapFocus(e, container) {
-        if (!container) return;
         const focusables = container.querySelectorAll(
-            'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'
+            'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])',
         );
         if (!focusables.length) return;
         const first = focusables[0];
@@ -32,9 +29,11 @@
         document.body.appendChild(overlay);
 
         overlay.querySelector('.news-popup-close').addEventListener('click', closeNewsPopup);
-        overlay.addEventListener('click', e => { if (e.target === overlay) closeNewsPopup(); });
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeNewsPopup();
+        });
 
-        document.addEventListener('keydown', e => {
+        document.addEventListener('keydown', (e) => {
             if (!overlay.classList.contains('active')) return;
             if (e.key === 'Escape') {
                 closeNewsPopup();
@@ -46,68 +45,48 @@
 
     function openNewsPopup(item) {
         const overlay = document.querySelector('.news-popup-overlay');
-        if (!overlay) return;
         lastFocused = document.activeElement;
-        const icon = item.category === 'update' ? 'images/UPD.png' : 'images/NEWS.png';
-        const popupImage = overlay.querySelector('.news-popup-image img');
-        popupImage.src = item.image;
-        popupImage.alt = item.title;
-        overlay.querySelector('.news-popup-icon img').src = icon;
+
+        const image = overlay.querySelector('.news-popup-image img');
+        image.src = item.image;
+        image.alt = item.title;
+        overlay.querySelector('.news-popup-icon img').src = iconOf(item);
         overlay.querySelector('.news-popup-title').textContent = item.title;
         overlay.querySelector('.news-popup-date').textContent = formatDate(item.date);
         overlay.querySelector('.news-popup-desc').textContent = item.description;
-        renderNewsPopupContent(item);
+        overlay.querySelector('.news-popup-content').innerHTML = sanitizeHtml(item.content || '');
+
         overlay.classList.add('active');
-        if (typeof window.lockBodyScroll === 'function') {
-            window.lockBodyScroll();
-        } else {
-            document.body.classList.add('body--modal-open');
-        }
+        lockBodyScroll();
+
         const popup = overlay.querySelector('.news-popup');
-        if (popup) popup.focus();
+        popup.scrollTop = 0;
+        popup.focus();
     }
 
     function closeNewsPopup() {
-        const overlay = document.querySelector('.news-popup-overlay');
-        if (!overlay) return;
-        overlay.classList.remove('active');
-        if (typeof window.unlockBodyScroll === 'function') {
-            window.unlockBodyScroll();
-        } else {
-            document.body.classList.remove('body--modal-open');
-        }
-        if (lastFocused && typeof lastFocused.focus === 'function') {
-            lastFocused.focus();
-        }
+        document.querySelector('.news-popup-overlay').classList.remove('active');
+        unlockBodyScroll();
+        if (lastFocused) lastFocused.focus();
         lastFocused = null;
     }
 
     function createNewsCard(item, small = false) {
-        const template = document.getElementById('news-card-template');
-        if (!template) return document.createElement('div');
-
-        const card = template.content.firstElementChild.cloneNode(true);
+        const card = document.getElementById('news-card-template').content.firstElementChild.cloneNode(true);
         if (small) card.classList.add('news-card--small');
 
-        const icon = item.category === 'update' ? 'images/UPD.png' : 'images/NEWS.png';
-
         const img = card.querySelector('.news-card-image img');
-        const title = card.querySelector('.news-card-title');
-        const desc = card.querySelector('.news-card-desc');
-        const date = card.querySelector('.news-card-date');
-        const circleImg = card.querySelector('.news-card-circle img');
+        img.loading = 'lazy';
+        img.src = item.image;
+        img.alt = item.title;
 
-        if (img) {
-            img.src = item.image;
-            img.alt = item.title;
-        }
-        if (title) title.textContent = item.title;
-        if (desc) desc.textContent = item.description;
-        if (date) date.textContent = formatDate(item.date);
-        if (circleImg) {
-            circleImg.src = icon;
-            circleImg.alt = item.category === 'update' ? 'Update icon' : 'Announcement icon';
-        }
+        card.querySelector('.news-card-title').textContent = item.title;
+        card.querySelector('.news-card-desc').textContent = item.description;
+        card.querySelector('.news-card-date').textContent = formatDate(item.date);
+
+        const circleImg = card.querySelector('.news-card-circle img');
+        circleImg.src = iconOf(item);
+        circleImg.alt = item.category === 'update' ? 'Update icon' : 'Announcement icon';
 
         card.setAttribute('aria-label', `Open news item: ${item.title}`);
         card.addEventListener('click', () => openNewsPopup(item));
@@ -115,24 +94,10 @@
     }
 
     function createNewsListItem(item) {
-        const template = document.getElementById('news-list-item-template');
-        if (!template) return document.createElement('li');
-
-        const li = template.content.firstElementChild.cloneNode(true);
-        const title = li.querySelector('.news-list-title');
-        const date = li.querySelector('.news-list-date');
-        const link = li.querySelector('a');
-
-        if (title) title.textContent = item.title;
-        if (date) date.textContent = formatDate(item.date);
-
-        if (link) {
-            link.addEventListener('click', e => {
-                e.preventDefault();
-                openNewsPopup(item);
-            });
-        }
-
+        const li = document.getElementById('news-list-item-template').content.firstElementChild.cloneNode(true);
+        li.querySelector('.news-list-title').textContent = item.title;
+        li.querySelector('.news-list-date').textContent = formatDate(item.date);
+        li.querySelector('button').addEventListener('click', () => openNewsPopup(item));
         return li;
     }
 
@@ -140,68 +105,49 @@
         const cardContainer = document.getElementById(cardContainerId);
         const list = document.getElementById(listId);
         const showMore = document.getElementById(showMoreId);
-        if (!cardContainer || !list || !showMore) return;
 
-        const column = cardContainer.closest('.news-column');
-        if (!column) return;
-
-        if (!items || items.length === 0) {
-            column.style.display = 'none';
+        if (!items.length) {
+            cardContainer.closest('.news-column').hidden = true;
             return;
         }
 
-        column.style.display = '';
         cardContainer.appendChild(createNewsCard(items[0], true));
 
-        const listItems = items.slice(1).map(item => createNewsListItem(item));
-        listItems.forEach((li, idx) => {
-            if (idx >= 3) {
-                li.style.display = 'none';
-            }
-            list.appendChild(li);
-        });
+        const listItems = items.slice(1).map(createNewsListItem);
+        const hiddenItems = listItems.slice(3);
+        list.append(...listItems);
+        list.closest('.news-list-card').hidden = !listItems.length;
 
-        const toggleShowMore = () => {
-            const expanded = showMore.classList.toggle('expanded');
-            showMore.textContent = expanded ? 'Show Less' : 'Show More';
-            listItems.forEach((li, idx) => {
-                if (idx >= 3) {
-                    li.style.display = expanded ? '' : 'none';
-                }
+        const showHiddenItems = (show) =>
+            hiddenItems.forEach((li) => {
+                li.hidden = !show;
             });
-        };
+        showHiddenItems(false);
 
-        showMore.addEventListener('click', e => {
-            e.preventDefault();
-            toggleShowMore();
+        let expanded = false;
+        showMore.addEventListener('click', () => {
+            expanded = !expanded;
+            showMore.textContent = expanded ? 'Show less' : 'Show more';
+            showHiddenItems(expanded);
         });
 
-        // 1 card + 3 list items
-        if (items.length > 1 + 3) {
-            showMore.style.display = 'block';
-        }
+        showMore.hidden = !hiddenItems.length;
     }
 
     async function initNews() {
         const majorContainer = document.getElementById('major-news-container');
         if (!majorContainer) return;
-        const news = await fetch('data/news.json').then(r => r.json());
+        const news = await fetchJson('data/news.json', majorContainer);
         const byDateDescending = (a, b) => new Date(b.date) - new Date(a.date);
-        const announcements = (news.announcement || []).map(item => ({ ...item, category: 'announcement' }))
+        const announcements = (news.announcement || [])
+            .map((item) => ({ ...item, category: 'announcement' }))
             .sort(byDateDescending);
-        const updates = (news.update || []).map(item => ({ ...item, category: 'update' }))
-            .sort(byDateDescending);
+        const updates = (news.update || []).map((item) => ({ ...item, category: 'update' })).sort(byDateDescending);
 
-        announcements.forEach(item => majorContainer.appendChild(createNewsCard(item)));
+        announcements.forEach((item) => majorContainer.appendChild(createNewsCard(item)));
 
-        renderNewsColumn(
-            updates,
-            'update-card-container', 'update-list', 'update-show-more'
-        );
-        renderNewsColumn(
-            announcements,
-            'announcement-card-container', 'announcement-list', 'announcement-show-more'
-        );
+        renderNewsColumn(updates, 'update-card-container', 'update-list', 'update-show-more');
+        renderNewsColumn(announcements, 'announcement-card-container', 'announcement-list', 'announcement-show-more');
     }
 
     window.initNews = initNews;

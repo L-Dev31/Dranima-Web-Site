@@ -1,0 +1,157 @@
+.rich-content h3 {
+  color: #fff;
+  -webkit-text-stroke: 5px #000;
+  paint-order: stroke fill;
+  letter-spacing: 0.03em;
+  text-shadow: var(--shadow);
+  font-size: clamp(22px, 2.4vw, 28px);
+  padding: 10px 4px;
+}
+.rich-content a {
+  text-decoration: none;
+}
+.rich-content a:hover {
+  text-decoration: underline;
+}
+
+.news-update-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 8px 0 32px;
+  width: 100%;
+}
+.news-update-images:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+.news-update-images a {
+  display: block;
+}
+.news-update-images img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+  object-fit: cover;
+}
+
+.gallery-images {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 8px 0 32px;
+}
+.gallery-images a {
+  display: block;
+}
+.gallery-images figure {
+  margin: 0;
+}
+.gallery-images img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+}
+.gallery-images figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: var(--text-glow);
+}
+@media (max-width: 600px) {
+  .gallery-images {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.evolution-images {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 8px 0 32px;
+}
+.evolution-images img {
+  min-width: 0;
+  width: auto;
+  /* Each evolution is 1.25 times as big as the one before */
+  --evolution-height: clamp(104px, 22vw, 190px);
+  height: var(--evolution-height);
+  object-fit: contain;
+  filter: drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000)
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    var(--filter-shadow);
+}
+/* A branching evolution (4 forms or more) has them all the same size, on as many lines as needed */
+.evolution-images:has(> :nth-child(4)) {
+  flex-wrap: wrap;
+}
+.evolution-images:not(:has(> :nth-child(4))) img:nth-child(2) {
+  height: calc(var(--evolution-height) * 1.25);
+}
+.evolution-images:not(:has(> :nth-child(4))) img:nth-child(3) {
+  height: calc(var(--evolution-height) * 1.5625);
+}
+
+.rich-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 0 20px;
+  font-size: clamp(14px, 1.5vw, 18px);
+  border: 2px solid #000;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.rich-content th,
+.rich-content td {
+  padding: 10px 12px;
+  text-align: left;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+.rich-content th {
+  background: var(--header-fill);
+  color: #fff;
+}
+.rich-content td {
+  color: #000;
+}
+.rich-content .nowrap {
+  white-space: nowrap;
+}
+/* Row labels and totals get a tint; a color picked for the cell still wins */
+.wiki-table td:first-child {
+  background-color: #ffe9c7;
+  font-weight: 700;
+}
+.wiki-table tr:nth-child(odd):not(:first-child) td:not(:first-child) {
+  background-color: #f3f3f3;
+}
+.wiki-table tr.wiki-total td {
+  background-color: var(--light-orange);
+}
+/* A cell with a type takes its color from the type's entry: the pastel, and the same color darkened for the text */
+.rich-content .type-cell {
+  background: var(--type) !important;
+  color: color-mix(in oklab, var(--type) 35%, #000) !important;
+  font-weight: 700;
+  text-align: center;
+}
+.rich-content .type-cell a {
+  color: inherit !important;
+  font-weight: inherit;
+}
+.rich-content td.types {
+  padding: 0;
+}
+.rich-content .types > span {
+  display: inline-block;
+  width: 50%;
+  padding: 10px 12px;
+}
+.rich-content .types > span + span {
+  border-left: 2px solid #000;
+}

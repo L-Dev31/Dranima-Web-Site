@@ -1,0 +1,178 @@
+{
+  "columns": [
+    {
+      "hint": "e.g. Vicious Dranima",
+      "key": "species",
+      "title": "Category"
+    },
+    {
+      "hint": "Vinny (Vicious + Bunny)",
+      "key": "fullname",
+      "title": "Name"
+    },
+    {
+      "hint": "@{earth} / @{wind}",
+      "key": "type",
+      "title": "Type"
+    },
+    {
+      "key": "bodyShape",
+      "title": "Body shape"
+    },
+    {
+      "key": "experienceSpeed",
+      "title": "Experience speed"
+    },
+    {
+      "format": "gender",
+      "hint": "male / female: 50 / 50",
+      "key": "gender",
+      "title": "Gender probability"
+    },
+    {
+      "hint": "@{slice} (Lv.1)",
+      "key": "fieldEffect",
+      "title": "Field Effect"
+    },
+    {
+      "hint": "@{bird} / @{monster}",
+      "key": "dna",
+      "title": "DNA"
+    },
+    {
+      "hint": "@{artist-id} / @{artist-id}",
+      "key": "designedBy",
+      "title": "Designed by"
+    }
+  ],
+  "rows": [
+    {
+      "bodyShape": "Bipedal",
+      "designedBy": "@{alexcbourbon} / @{moomoomilk}",
+      "dna": "@{botanic} / @{bunny}",
+      "experienceSpeed": "Slow Normal Speed",
+      "fieldEffect": "@{slice} (Lv.1)",
+      "fullname": "Vinny (Vicious + Bunny)",
+      "gender": "50 / 50",
+      "id": "vinny",
+      "number": "001",
+      "species": "Dranima Vicious",
+      "type": "@{earth}"
+    },
+    {
+      "bodyShape": "Bird",
+      "designedBy": "@{alexcbourbon}",
+      "dna": "@{bird} / @{wild-animals}",
+      "experienceSpeed": "Slow Normal Speed",
+      "fieldEffect": "@{twister} (Lv.1)",
+      "fullname": "Birdage (Bird + Mage)",
+      "gender": "50 / 50",
+      "id": "birdage",
+      "number": "002",
+      "species": "Neophyte Mage Dranima",
+      "type": "@{wind}"
+    },
+    {
+      "bodyShape": "Snake",
+      "dna": "@{fish} / Snake",
+      "experienceSpeed": "Slow Normal Speed",
+      "fieldEffect": "@{drown} (Lv.1)",
+      "fullname": "Snassic (Snake + Arsenic)",
+      "gender": "50 / 50",
+      "id": "snassic",
+      "number": "003",
+      "species": "Prince Dranima",
+      "type": "@{water}"
+    },
+    {
+      "bodyShape": "Quadrupedal",
+      "dna": "@{sheep}",
+      "experienceSpeed": "Slow Normal Speed",
+      "fieldEffect": "@{calcination} (Lv.1)",
+      "fullname": "Embamb (Ember + Lamb)",
+      "gender": "50 / 50",
+      "id": "embamb",
+      "number": "004",
+      "species": "Sacrificial Dranima",
+      "type": "@{fire}"
+    },
+    {
+      "bodyShape": "Bipedal",
+      "designedBy": "@{alexcbourbon}",
+      "dna": "@{rodents}",
+      "experienceSpeed": "Fast Speed",
+      "fieldEffect": "@{pulverize} (Lv.1)",
+      "fullname": "Rotcheese (Rodent + Cheese), t replace the d",
+      "gender": "65 / 35",
+      "id": "rotcheese",
+      "number": "005",
+      "species": "Plague Dranima",
+      "type": "@{basic} / @{poison-bio}"
+    },
+    {
+      "bodyShape": "Bird",
+      "designedBy": "@{alexcbourbon} / @{moomoomilk}",
+      "dna": "@{bird}",
+      "experienceSpeed": "Normal Fast Speed",
+      "fieldEffect": "@{twister} (Lv.1)",
+      "fullname": "Corfox (Corbeau, crow in french + Fox)",
+      "gender": "75 / 25",
+      "id": "corfox",
+      "number": "006",
+      "species": "Flying Fox Dranima",
+      "type": "@{wind} / @{basic}"
+    },
+    {
+      "bodyShape": "Quadrupedal",
+      "designedBy": "@{alexcbourbon}",
+      "dna": "@{wild-animals} / @{monster}",
+      "experienceSpeed": "Normal Speed",
+      "fieldEffect": "@{pulverize} (Lv.1)",
+      "fullname": "Wolfyton (Wolf + Python)",
+      "gender": "55 / 45",
+      "id": "wolfyton",
+      "number": "007",
+      "species": "Cobra Dog Dranima",
+      "type": "@{darkness} / @{basic}"
+    },
+    {
+      "bodyShape": "Bird",
+      "designedBy": "@{alexcbourbon} / @{carnekvt}",
+      "dna": "@{bird}",
+      "experienceSpeed": "Normal Speed",
+      "fieldEffect": "Recharge (Lv.1)",
+      "fullname": "Chickolt (Chick + Volt)",
+      "gender": "35 / 65",
+      "id": "chickolt",
+      "number": "008",
+      "species": "Electric Bird Dranima 1069",
+      "type": "@{electric} / @{wind}"
+    },
+    {
+      "bodyShape": "Bipedal",
+      "designedBy": "@{alexcbourbon}",
+      "dna": "@{sheep} / @{botanic}",
+      "experienceSpeed": "Normal Speed",
+      "fieldEffect": "@{growth} (Lv.1)",
+      "fullname": "Chocowool (Chocolate + Wool)",
+      "gender": "0 / 100",
+      "id": "chocowool",
+      "number": "009",
+      "species": "Chocolate Dranima",
+      "type": "@{basic} / @{plant}"
+    },
+    {
+      "bodyShape": "Quadrupedal",
+      "designedBy": "@{alexcbourbon}",
+      "dna": "@{other}",
+      "experienceSpeed": "Slow Normal",
+      "fieldEffect": "@{pulverize} (Lv.1)",
+      "fullname": "Freelu (Freelance + EvoLUtion)",
+      "gender": "75 / 25",
+      "id": "freelu",
+      "number": "010",
+      "species": "Freelance Dranima",
+      "type": "@{basic}"
+    }
+  ]
+}

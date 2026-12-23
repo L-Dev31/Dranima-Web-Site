@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+tools/editor_error.log
+
+# Editor's temporary writes
+data/*.tmp
+
+# Personal tooling: formatting config, node, editor settings, AI assistants
+.prettierrc.json
+.prettierignore
+node_modules/
+package.json
+package-lock.json
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+
+# OS and backup noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.orig
+*~
+
+# Maintainer-only tools (Hellworth only needs tools/editor.py)
+tools/build_seo.py
+tools/test_*.py

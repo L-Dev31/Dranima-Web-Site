@@ -1,0 +1,65 @@
+body::before {
+  background-image: url('../images/backgrounds/wiki.webp');
+}
+@media (min-width: 1001px) {
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #3d0800f2, #3d0800b3 18%, transparent 50%);
+    pointer-events: none;
+  }
+}
+.infobox {
+  float: right;
+  width: 270px;
+  max-width: 100%;
+  margin: 0 0 24px 32px;
+  padding: 16px 20px 20px;
+}
+.infobox-title {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.2;
+  text-align: center;
+  color: #000;
+  text-shadow: none;
+}
+.infobox-image {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+.infobox-image--sprite {
+  image-rendering: pixelated;
+}
+.infobox dl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.infobox :is(dt, dd) {
+  color: #000;
+  text-shadow: none;
+  font-size: clamp(16px, 1.5vw, 18px);
+  overflow-wrap: anywhere;
+}
+.infobox dt {
+  font-weight: 700;
+}
+.infobox a:not(:hover) {
+  text-decoration: none;
+}
+.infobox a {
+  color: var(--brown);
+}
+@media (max-width: 720px) {
+  .infobox {
+    float: none;
+    margin: 0 auto 24px;
+  }
+}
