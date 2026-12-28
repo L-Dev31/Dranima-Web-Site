@@ -59,7 +59,6 @@
 .wiki-group {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
   gap: 24px;
   margin-bottom: 24px;
 }
