@@ -48,7 +48,9 @@
         const { categories, entries } = normalizeWikiData(data.wiki);
 
         container.innerHTML = '';
-        chunkArray(categories, 3).forEach((group) => {
+        const shown = categories.filter((category) => !category.hidden);
+        const hidden = categories.filter((category) => category.hidden);
+        [...chunkArray(shown, 3), ...chunkArray(hidden, 3)].forEach((group) => {
             const groupEl = document.createElement('div');
             groupEl.className = 'wiki-group';
             group.forEach((category) => groupEl.appendChild(createCategoryColumn(category, entries, data)));
@@ -69,7 +71,8 @@
                 links.forEach((link) => {
                     link.hidden = !link.textContent.toLowerCase().includes(query);
                 });
-                col.hidden = query && links.every((link) => link.hidden);
+                // A hidden category only comes out when the search finds something in it
+                col.hidden = query ? links.every((link) => link.hidden) : 'secondary' in col.dataset;
             });
             noResults.textContent = container.querySelector('.wiki-column:not([hidden])') ? '' : 'No results found.';
         }
@@ -83,6 +86,7 @@
         const column = document.createElement('div');
         column.className = 'wiki-column card';
         column.id = category.id;
+        if (category.hidden) column.dataset.secondary = '';
 
         const header = document.createElement('div');
         header.className = 'wiki-category-header';
@@ -107,16 +111,13 @@
         return category.source ? data[category.source] : entries.filter((e) => e.category === category.id);
     }
 
-    // The pages an entry is listed with: its category, linked to its page if it has one (same id), else to the wiki index
-    function getGroup(entry, categories, entries, data) {
-        const category = categories.find((c) => c.id === entry.category);
-        return (
-            category && {
-                name: category.name,
-                href: data.pages.get(category.id)?.href || `wiki.html#${category.id}`,
-                entries: categoryEntries(category, entries, data),
-            }
-        );
+    // A category with its entries, linked to its page ("page", or the page with its id), else to the wiki index
+    function createGroup(category, entries, data) {
+        return {
+            name: category.name,
+            href: data.pages.get(category.page || category.id)?.href || `wiki.html#${category.id}`,
+            entries: categoryEntries(category, entries, data),
+        };
     }
 
     async function initWikiPage() {
@@ -143,7 +144,8 @@
         document.title = `${entry.name} — Wiki — Dranima`;
         updateEntrySeoMeta(entry, 'wiki-page.html', document.title);
 
-        const group = getGroup(entry, categories, entries, data);
+        const category = categories.find((c) => c.id === entry.category);
+        const group = category && createGroup(category, entries, data);
         const number = rowOf(entry, data)?.number;
         const listedOnPage = group?.href.startsWith('wiki-page.html');
         renderEntryPage(container, entry, {
@@ -154,6 +156,7 @@
                 ...infoboxLines(entry.infobox),
             ],
             sections: createRichSections(entry.sections, data),
+            lists: categories.filter((c) => c.page === entry.id).map((c) => createGroup(c, entries, data)),
             group,
             backLink: listedOnPage ? createBackLink(group.href, `Back to ${group.name}`) : backLink,
             data,

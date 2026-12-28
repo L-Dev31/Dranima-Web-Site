@@ -591,19 +591,19 @@ function createNavbox(group, currentId, data) {
     return navbox;
 }
 
-function renderEntryPage(container, entry, { infoboxRows, sections, group, backLink, data }) {
+function renderEntryPage(container, entry, { infoboxRows, sections, lists = [], group, backLink, data }) {
     const sheet = document.createElement('div');
     sheet.className = 'wiki-sheet';
     const article = document.createElement('article');
     article.className = 'wiki-article';
 
     const sectionsContainer = createSections(sections);
-    const intro = entry.intro || (sections.length ? '' : 'This page is coming soon.');
+    const intro = entry.intro || (sections.length || lists.length ? '' : 'This page is coming soon.');
 
     article.append(createPageHeader(entry.name, entry.image && entry.icon), createInfobox(entry, infoboxRows));
     if (intro) article.appendChild(createRichBlock('wiki-page-intro', renderReferences(intro, data)));
     article.appendChild(sectionsContainer);
-    if (group) article.appendChild(createNavbox(group, entry.id, data));
+    [...lists, group].filter(Boolean).forEach((list) => article.appendChild(createNavbox(list, entry.id, data)));
     article.appendChild(backLink);
 
     if (sections.length) sheet.appendChild(createToc(sectionsContainer));

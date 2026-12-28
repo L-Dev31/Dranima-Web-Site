@@ -1172,6 +1172,9 @@ class DranimaContentManager(tk.Tk):
         for row in self.data_store[TABLE_FILE]["rows"]:
             if row.get("id") == old_id:
                 row["id"] = new_id
+        for category in self.data_store["wiki.json"]["categories"]:
+            if category.get("page") == old_id:
+                category["page"] = new_id
 
     def edit_guest(self, gi, iid):
         guest = self.data_store["credits.json"]["guests"][gi]
@@ -1228,6 +1231,10 @@ class DranimaContentManager(tk.Tk):
         f.pack(fill=tk.X)
         self.field(f, "Name", cat.get("name"),
                    lambda v: (cat.update(name=v), tree.item(iid, text=v or "(untitled)")))
+        self.check(f, "Hidden from the wiki index (its pages, their links and the search keep working)", cat.get("hidden"),
+                   lambda v: cat.update(hidden=v or None))
+        self.field(f, "Page that lists its entries (id of a wiki page, optional)", cat.get("page"),
+                   lambda v: cat.update(page=v or None))
         source = {"artists": "the Team tab (members with an artist page)"}.get(cat.get("source"))
         ttk.Label(f, text=f"id: {cid} · " + (f"its list comes from {source}" if source else
                   "New (Ctrl+N) adds an entry here · drag entries between categories"),
@@ -1501,7 +1508,8 @@ class DranimaContentManager(tk.Tk):
         elif fname == "wiki.json" and iid.startswith("wcat_"):
             n = sum(1 for e in data["entries"] if e.get("category") == iid[5:])
             if n:
-                child_note = f"\n\nThis also deletes its {n} entr{'y' if n == 1 else 'ies'}."
+                child_note = (f"\n\nThis also deletes its {n} entr{'y' if n == 1 else 'ies'} and breaks the links to them."
+                              "\nTo only take it off the wiki index, tick Hidden instead.")
         elif fname == "wiki.json" and iid.startswith("ent_"):
             if any(row.get("id") == data["entries"][int(iid[4:])].get("id") for row in self.data_store[TABLE_FILE]["rows"]):
                 child_note = "\n\nThis also deletes its row in the Dradeck table."
