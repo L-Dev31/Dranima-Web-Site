@@ -402,12 +402,6 @@
       "sections": []
     },
     {
-      "category": "drealm",
-      "id": "completion",
-      "name": "Completion",
-      "sections": []
-    },
-    {
       "category": "dranima",
       "id": "battle-base",
       "name": "Battle Base",
@@ -926,11 +920,6 @@
       "category": "gameplay",
       "id": "post-game",
       "name": "Post-Game"
-    },
-    {
-      "category": "gameplay",
-      "id": "modding",
-      "name": "Modding"
     },
     {
       "category": "bag",
